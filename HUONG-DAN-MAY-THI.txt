@@ -1,0 +1,29 @@
+﻿HIGHLANDS COFFEE — HƯỚNG DẪN MÁY THI (Windows x64)
+
+1. Giải nén toàn bộ BAN-DI-THI.zip. Không chỉ chép HighlandsApp.exe.
+2. Máy thi không cần Visual Studio, .NET SDK hoặc restore NuGet nếu publish self-contained thành công.
+   Cần Windows x64 tương thích .NET 8, SQL Server 2017 trở lên (khuyến nghị SQL Server 2022 Express),
+   hoặc truy cập được SQL Server từ xa. Nếu dùng SQL Server cục bộ, cài và khởi động dịch vụ trước.
+   SSMS chỉ cần để quản trị/sao lưu/phục hồi SQL, không cần để chạy app.
+3. Nếu cần giữ dữ liệu, trên máy cũ dùng SSMS Backup Database (Full) cho HighlandsDB.
+   Chép file .bak và phục hồi trên SQL Server máy thi (phiên bản bằng hoặc mới hơn máy cũ).
+   Không kèm file .bak dữ liệu thật trong ZIP mã nguồn. Sao lưu riêng và bảo vệ file đó.
+   Nếu không cần dữ liệu cũ, để app tạo HighlandsDB trên SQL Server mới; cần quyền CREATE DATABASE/DDL.
+   Nếu không có quyền, nhờ quản trị viên tạo DB và chạy các script trong thư mục sql đúng thứ tự:
+   cai-dat.sql, dong-bo-don-cu.sql, khach-hang.sql, rồi menu-mau.sql nếu cần menu demo.
+   Các script chạy trên HighlandsDB; chọn đúng DB cho các script không có USE.
+4. Mở HighlandsApp.exe. Nếu cấu hình mặc định không kết nối được, hộp thoại SQL xuất hiện.
+   Nhập đúng tên instance, ví dụ .\SQLEXPRESS hoặc localhost (nếu là default instance).
+   Database HighlandsDB; chọn Windows Authentication hoặc SQL Authentication theo máy chủ.
+   Không chép mật khẩu SQL vào file cấu hình. Có thể sửa ketnoi.config khi app đã tắt.
+5. Nếu DB trống: đồng ý nạp menu mẫu. Tại đăng nhập chọn Quản lý, bấm Đăng nhập để tạo tài khoản
+   quản lý đầu tiên. Sau đó đăng nhập và tạo tài khoản nhân viên từ phân hệ Nhân viên với quyền quản lý.
+   Khách hàng đăng ký tài khoản riêng. Không có mật khẩu mặc định mới.
+6. Kiểm tra trước ngày thi, trên máy thứ hai nếu có:
+   - Đăng nhập Quản lý, Nhân viên, Khách hàng; đăng xuất về màn hình chung.
+   - Khách đặt đơn, Nhân viên xác nhận/thu tiền, Quản lý kiểm tra thống kê.
+   - Mở app khi không có Internet nhưng SQL Server vẫn truy cập được.
+   - Kiểm tra ảnh: ảnh lưu ngoài thư mục wwwroot/images hoặc từ server Java cũ cần chép/cấu hình riêng.
+   - Kiểm tra logo: nếu thiếu, đặt file logo.png chính thức tại wwwroot/branding/logo.png.
+7. Mang theo cả BAN-DI-THI.zip, file backup DB (nếu cần), và mã nguồn để dự phòng.
+   Bản chạy không tự chứa SQL Server hoặc dữ liệu của máy cũ. Chưa được kiểm thử trên máy thi.

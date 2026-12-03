@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationIcon>..\highlands-common\wwwroot\branding\highlands.ico</ApplicationIcon>
+    <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms><EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable>
+    <AssemblyName>HighlandsApp</AssemblyName><ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\TAO-3-TAI-KHOAN-MAU.sql" LogicalName="demo-accounts.sql" />
+    <ProjectReference Include="..\highlands-common\HighlandsCommon.csproj" />
+    <ProjectReference Include="..\highlands-banhang\HighlandsBanHang.csproj" />
+    <ProjectReference Include="..\highlands-khachhang\HighlandsKhachHang.csproj" />
+    <ProjectReference Include="..\highlands-winforms\HighlandsWinForms.csproj" />
+  </ItemGroup>
+</Project>
