@@ -25,16 +25,16 @@ Quản lý tham chiếu Nhân viên để dùng lại chức năng bán hàng, g
 
 Sao lưu trước khi nâng cấp. Ứng dụng kiểm tra/cài bảng còn thiếu; không cần reset DB. Nếu thiếu quyền DDL, nhờ quản trị viên kiểm tra và chạy các script trong đúng CSDL: `highlands-common/sql/cai-dat.sql`, `highlands-common/sql/dong-bo-don-cu.sql`, `highlands-khachhang/sql/khach-hang.sql`. Xem nội dung CREATE/USE trước khi chạy. Chỉ dùng menu/dữ liệu mẫu trên CSDL thử nghiệm.
 
-`Sua_Loi_Dang_Nhap_KhachHang.sql` là script nâng cấp cột sai và khoa_den cho bảng tài khoản khách cũ. `KIEM-TRA-DANH-GIA.sql` dùng đối chiếu trạng thái đánh giá, chỉ đọc dữ liệu. Script đối soát doanh thu nằm trong highlands-banhang/sql.
+`tools/sql/Sua_Loi_Dang_Nhap_KhachHang.sql` là script nâng cấp cột sai và khoa_den cho bảng tài khoản khách cũ. `tools/sql/KIEM-TRA-DANH-GIA.sql` dùng đối chiếu trạng thái đánh giá, chỉ đọc dữ liệu. Script đối soát doanh thu nằm trong highlands-banhang/sql.
 
 ### Tài khoản demo
 
-Chạy `THIET-LAP-3-TAI-KHOAN.cmd` nếu cần tạo hoặc đặt lại ql001, nv001 và kh001 trên CSDL thử nghiệm; xác nhận đúng máy chủ/database trước khi đồng ý. Mật khẩu demo chung: 12345678. Không dùng mật khẩu này cho dữ liệu thật. Công cụ có thể đặt lại mật khẩu/vai trò tài khoản mẫu đang tồn tại; không tự chạy khi khởi động bình thường. `TAO-3-TAI-KHOAN-MAU.sql` được nhúng vào app, không xóa.
+Chạy `tools/THIET-LAP-3-TAI-KHOAN.cmd` nếu cần tạo hoặc đặt lại ql001, nv001 và kh001 trên CSDL thử nghiệm; xác nhận đúng máy chủ/database trước khi đồng ý. Mật khẩu demo chung: 12345678. Không dùng mật khẩu này cho dữ liệu thật. Công cụ có thể đặt lại mật khẩu/vai trò tài khoản mẫu đang tồn tại; không tự chạy khi khởi động bình thường. `highlands-app/sql/TAO-3-TAI-KHOAN-MAU.sql` được nhúng vào app, không xóa.
 
 ## Đóng gói và tài nguyên
 
-- `TAO-BAN-DI-THI.cmd`: publish Windows x64 self-contained; xem `HUONG-DAN-MAY-THI.txt`. SQL Server và dữ liệu không đi kèm bản publish.
-- `CHON-LOGO.cmd`: chọn ảnh logo thay thế; tài nguyên hiện tại nằm trong highlands-common/wwwroot. Không mặc nhiên có quyền phân phối logo thương hiệu.
+- `tools/TAO-BAN-DI-THI.cmd`: publish Windows x64 self-contained; xem `tools/HUONG-DAN-MAY-THI.txt`. SQL Server và dữ liệu không đi kèm bản publish.
+- `tools/CHON-LOGO.cmd`: chọn ảnh logo thay thế; tài nguyên hiện tại nằm trong highlands-common/wwwroot. Không mặc nhiên có quyền phân phối logo thương hiệu.
 - Không đưa bin, obj, .vs, exports, file backup DB hoặc cấu hình chứa bí mật lên GitHub.
 
 ## Phân công Git

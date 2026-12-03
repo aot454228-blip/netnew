@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 where dotnet >nul 2>&1
 if errorlevel 1 (
  echo Can cai .NET 8 SDK truoc khi chay.

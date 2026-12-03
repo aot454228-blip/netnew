@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-cd /d "%~dp0"
+cd /d "%~dp0.."
 set "LOG=%CD%\build-di-thi.log"
 set "APP=highlands-app\HighlandsApp.csproj"
 set "OUT=%CD%\BAN-DI-THI"
@@ -41,7 +41,7 @@ for %%F in (cai-dat.sql dong-bo-don-cu.sql menu-mau.sql) do (
 )
 copy /y "highlands-khachhang\sql\khach-hang.sql" "%STAGE%\sql\khach-hang.sql" >> "%LOG%" 2>&1
 if errorlevel 1 goto failed
-copy /y "HUONG-DAN-MAY-THI.txt" "%STAGE%\HUONG-DAN-MAY-THI.txt" >> "%LOG%" 2>&1
+copy /y "tools\HUONG-DAN-MAY-THI.txt" "%STAGE%\HUONG-DAN-MAY-THI.txt" >> "%LOG%" 2>&1
 if errorlevel 1 goto failed
 move "%STAGE%" "%OUT%" >> "%LOG%" 2>&1
 if errorlevel 1 goto failed
