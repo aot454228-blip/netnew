@@ -7,7 +7,7 @@
     <AssemblyName>HighlandsApp</AssemblyName><ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="..\TAO-3-TAI-KHOAN-MAU.sql" LogicalName="demo-accounts.sql" />
+    <EmbeddedResource Include="sql\TAO-3-TAI-KHOAN-MAU.sql" LogicalName="demo-accounts.sql" />
     <ProjectReference Include="..\highlands-common\HighlandsCommon.csproj" />
     <ProjectReference Include="..\highlands-banhang\HighlandsBanHang.csproj" />
     <ProjectReference Include="..\highlands-khachhang\HighlandsKhachHang.csproj" />
