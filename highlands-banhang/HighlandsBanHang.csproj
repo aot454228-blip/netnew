@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ApplicationIcon Condition="'$(HighlandsIntegratedBuild)' != 'true'">..\highlands-common\wwwroot\branding\highlands.ico</ApplicationIcon>
+    <OutputType Condition="'$(HighlandsIntegratedBuild)' != 'true'">WinExe</OutputType>
+    <OutputType Condition="'$(HighlandsIntegratedBuild)' == 'true'">Library</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>HighlandsBanHang</RootNamespace>
+    <AssemblyName>HighlandsBanHang</AssemblyName>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\highlands-common\HighlandsCommon.csproj" />
+  </ItemGroup>
+
+  <!-- Khai báo rõ loại file để Visual Studio hiện khung kéo thả (View Designer) -->
+  <ItemGroup>
+    <Compile Update="Forms\FormBanHang.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormBanHang.Designer.cs"><DependentUpon>FormBanHang.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormThanhToan.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormThanhToan.Designer.cs"><DependentUpon>FormThanhToan.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormHoaDon.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormHoaDon.Designer.cs"><DependentUpon>FormHoaDon.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormDoiMatKhau.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormDoiMatKhau.Designer.cs"><DependentUpon>FormDoiMatKhau.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormKhung.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormKhung.Designer.cs"><DependentUpon>FormKhung.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormQuanLyDon.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormQuanLyDon.Designer.cs"><DependentUpon>FormQuanLyDon.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormDonOnline.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormDonOnline.Designer.cs"><DependentUpon>FormDonOnline.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormLichSuGiaoDich.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormLichSuGiaoDich.Designer.cs"><DependentUpon>FormLichSuGiaoDich.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormChiTietDon.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormChiTietDon.Designer.cs"><DependentUpon>FormChiTietDon.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormNhanVien.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormNhanVien.Designer.cs"><DependentUpon>FormNhanVien.cs</DependentUpon></Compile>
+    <Compile Update="Forms\FormNhapLyDo.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Forms\FormNhapLyDo.Designer.cs"><DependentUpon>FormNhapLyDo.cs</DependentUpon></Compile>
+  </ItemGroup>
+
+  <!-- Keep a standalone entry point for separate GitHub modules; omit only when publishing the integrated app. -->
+  <ItemGroup Condition="'$(HighlandsIntegratedBuild)' == 'true'">
+    <Compile Remove="Program.cs" />
+  </ItemGroup>
+</Project>
