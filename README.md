@@ -1,67 +1,49 @@
-# Highlands Coffee — Ứng dụng quản lý bán hàng
+# Highlands Coffee — demo Git 3 phân hệ
 
-Bài tập lớn C# WinForms (.NET 8), ADO.NET và SQL Server. Một ứng dụng đăng nhập chung cho Quản lý, Nhân viên và Khách hàng. Đây là đồ án, không phải ứng dụng chính thức của Highlands Coffee.
+Đồ án C# WinForms (.NET 8), ADO.NET, SQL Server. Không phải ứng dụng chính thức của Highlands Coffee.
 
-## Cấu trúc
+## Tải mã nguồn từng phần
 
-| Project | Chức năng |
-| --- | --- |
-| highlands-app | Khởi động, đăng nhập chung, điều hướng theo quyền |
-| highlands-common | Kết nối SQL, mô hình, nghiệp vụ và giao diện dùng chung |
-| highlands-winforms | Quản lý sản phẩm, danh mục, topping, khuyến mãi, thống kê doanh thu |
-| highlands-banhang | Bán tại quầy, đơn online, thanh toán, hóa đơn và lịch sử giao dịch |
-| highlands-khachhang | Tài khoản, thực đơn, giỏ hàng, đặt hàng, lịch sử, đánh giá và phản hồi |
-
-Quản lý tham chiếu Nhân viên để dùng lại chức năng bán hàng, giữ đúng quyền và ID tài khoản; cả ba dùng chung HighlandsDB. Không sao chép project Nhân viên vào thư mục Quản lý.
-
-## Cài đặt và chạy
-
-1. Dùng Windows, Visual Studio 2022 trở lên với workload .NET desktop development, .NET 8 SDK và SQL Server. Cần đủ năm project ở trên; các nhánh nghiệp vụ riêng trong giai đoạn demo chưa phải bản tích hợp đầy đủ.
-2. Mở `Highlands.sln`, restore NuGet, chọn `HighlandsApp` làm Startup Project và Rebuild Solution.
-3. Cấu hình máy chủ SQL thực tế trong `highlands-common/ketnoi.config` hoặc hộp thoại kết nối. Mẫu là `localhost\SQLEXPRESS`, database `HighlandsDB`, Windows Authentication. Không lưu mật khẩu SQL vào Git. Có thể dùng biến môi trường HIGHLANDS_DB_CONNECTION hoặc HIGHLANDS_DB_PASSWORD theo cơ chế hiện có.
-4. Nhấn F5. Đăng nhập bằng tài khoản có sẵn hoặc dùng công cụ thiết lập tài khoản demo trên CSDL thử nghiệm. Đăng xuất quay về màn hình đăng nhập chung.
-
-### Cơ sở dữ liệu
-
-Sao lưu trước khi nâng cấp. Ứng dụng kiểm tra/cài bảng còn thiếu; không cần reset DB. Nếu thiếu quyền DDL, nhờ quản trị viên kiểm tra và chạy các script trong đúng CSDL: `highlands-common/sql/cai-dat.sql`, `highlands-common/sql/dong-bo-don-cu.sql`, `highlands-khachhang/sql/khach-hang.sql`. Xem nội dung CREATE/USE trước khi chạy. Chỉ dùng menu/dữ liệu mẫu trên CSDL thử nghiệm.
-
-`tools/sql/Sua_Loi_Dang_Nhap_KhachHang.sql` là script nâng cấp cột sai và khoa_den cho bảng tài khoản khách cũ. `tools/sql/KIEM-TRA-DANH-GIA.sql` dùng đối chiếu trạng thái đánh giá, chỉ đọc dữ liệu. Script đối soát doanh thu nằm trong highlands-banhang/sql.
-
-### Tài khoản demo
-
-Chạy `tools/THIET-LAP-3-TAI-KHOAN.cmd` nếu cần tạo hoặc đặt lại ql001, nv001 và kh001 trên CSDL thử nghiệm; xác nhận đúng máy chủ/database trước khi đồng ý. Mật khẩu demo chung: 12345678. Không dùng mật khẩu này cho dữ liệu thật. Công cụ có thể đặt lại mật khẩu/vai trò tài khoản mẫu đang tồn tại; không tự chạy khi khởi động bình thường. `highlands-app/sql/TAO-3-TAI-KHOAN-MAU.sql` được nhúng vào app, không xóa.
-
-## Đóng gói và tài nguyên
-
-- `tools/TAO-BAN-DI-THI.cmd`: publish Windows x64 self-contained; xem `tools/HUONG-DAN-MAY-THI.txt`. SQL Server và dữ liệu không đi kèm bản publish.
-- `tools/CHON-LOGO.cmd`: chọn ảnh logo thay thế; tài nguyên hiện tại nằm trong highlands-common/wwwroot. Không mặc nhiên có quyền phân phối logo thương hiệu.
-- Không đưa bin, obj, .vs, exports, file backup DB hoặc cấu hình chứa bí mật lên GitHub.
-
-## Phân công Git
-
-| Nhánh | Thư mục phụ trách |
-| --- | --- |
-| quan-ly | highlands-winforms |
+| Nhánh demo | Thư mục cần lấy |
+|---|---|
+| main | highlands-common, highlands-app, Highlands.sln, NuGet.Config, .gitignore, README.md |
 | nhan-vien | highlands-banhang |
+| quan-ly | highlands-winforms |
 | khach-hang | highlands-khachhang |
-| main | App, Common, solution và bản tích hợp |
 
-Mỗi thành viên commit công việc thật của mình rồi tạo Pull Request vào main. Phần dùng chung thống nhất trước khi sửa. Không đưa ba bản exports vào cùng repo.
+Mỗi nhánh nghiệp vụ có phần chung để tham chiếu; chỉ chép thư mục nghiệp vụ của mình vào repo chính, không chép đè phần chung hay tạo thêm thư mục lồng. Quản lý phụ thuộc Nhân viên; app chung tham chiếu cả ba. Main demo hiện là bộ khung, chưa đủ project để build toàn solution.
 
-Nếu cần xuất ba bản chạy riêng từ source tích hợp đủ project, chạy tại thư mục gốc:
+## Đưa lên repo chính
+
+Nhóm trưởng tạo repo mới, mời thành viên có quyền ghi, đưa phần chung từ main demo vào main chính một lần. Mỗi người tải ZIP nhánh demo tương ứng, giải nén riêng, clone repo chính, tạo nhánh từ main chính, chép đúng thư mục nghiệp vụ vào gốc repo clone, commit bằng tên và email Git của chính mình và push nhánh. Không push trực tiếp lịch sử demo sang repo chính nếu muốn ghi nhận việc nhập source riêng. Không tạo lịch sử giả.
+
+Ví dụ nhân viên (trong repo chính đã clone):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\Xuat-3-PhanHe.ps1
+git switch main
+git pull --ff-only origin main
+git switch -c nhan-vien
+# Chép highlands-banhang từ ZIP đã giải nén vào gốc repo.
+git add -- highlands-banhang
+git diff --cached --stat
+git commit -m "Them phan he nhan vien"
+git push -u origin nhan-vien
 ```
 
-Quản lý cần cả Nhân viên và Common; hai bản còn lại cần Common. Các bản export là snapshot, không tự đồng bộ.
+Hai người còn lại thay tên nhánh và thư mục tương ứng. Tạo Pull Request vào main; merge Nhân viên, Quản lý, Khách hàng, giữ commit gốc. Sau khi đủ năm project, main có thể build solution.
 
-## Kiểm thử trước khi nộp
+## Chạy
 
-- Build toàn bộ solution; đăng nhập/đăng xuất cả ba vai trò, kiểm tra giới hạn quyền.
-- Quản lý sửa thực đơn/khuyến mãi; Nhân viên và Khách hàng làm mới và kiểm tra giá.
-- Khách đặt đơn, Nhân viên nhận đúng thông tin và thu tiền; Khách thấy trạng thái mới, Quản lý nhận doanh thu đúng một lần.
-- Kiểm tra hủy đơn đang chờ, quyền sở hữu đơn, đánh giá món đã mua và chống đánh giá trùng.
-- Kiểm tra giao diện, đường dẫn ảnh và bản publish trên máy Windows thực tế.
+Windows, Visual Studio 2022 với .NET desktop development, .NET 8 SDK, SQL Server. Mở Highlands.sln, restore NuGet, đặt HighlandsApp làm Startup Project, Rebuild Solution, F5. Chọn đúng SQL Server và HighlandsDB. Cấu hình mẫu tại highlands-common/ketnoi.config (localhost\\SQLEXPRESS, Windows Authentication); không commit thông tin kết nối cá nhân hay mật khẩu SQL.
 
-Kiến trúc desktop kết nối SQL trực tiếp chỉ phù hợp môi trường đồ án/trusted LAN. Chuyển khoản là phương thức do người dùng chọn, chưa tích hợp cổng thanh toán. Việc dọn tài liệu Git không thay đổi nghiệp vụ; build và SQL thực tế cần được kiểm thử trên Windows.
+Nếu cần tạo/đặt lại tài khoản demo trên CSDL thử nghiệm, chạy:
+
+```powershell
+dotnet run --project .\highlands-app\HighlandsApp.csproj -- --setup-demo-accounts
+```
+
+Xác nhận đúng server/database; thao tác có thể đổi mật khẩu và vai trò tài khoản mẫu. ql001 / nv001 / kh001, mật khẩu demo chung 12345678. Không dùng cho dữ liệu thật. Không reset DB. Sao lưu DB trước nâng cấp. Script SQL nằm trong thư mục sql của các project. Nếu thiếu quyền DDL, nhờ quản trị viên xem và chạy các script cài đặt phù hợp trên đúng CSDL; menu mẫu chỉ dùng thử nghiệm.
+
+Quản lý dùng lại khung Nhân viên; cả ba dùng chung SQL Server. Kiểm tra đăng nhập, phân quyền, khách đặt đơn, nhân viên thu tiền, quản lý xem doanh thu, trạng thái đơn và đánh giá. Chuyển khoản chỉ là phương thức được chọn, chưa có cổng thanh toán.
+
+Không commit bin, obj, .vs, exports, file backup, bí mật. Kiến trúc kết nối SQL trực tiếp chỉ phù hợp đồ án/mạng tin cậy. Logo dùng cho đồ án, kiểm tra quyền phân phối. Chưa xác nhận build WinForms và SQL Server trên Windows trong môi trường demo.
