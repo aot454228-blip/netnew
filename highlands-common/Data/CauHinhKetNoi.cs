@@ -14,7 +14,7 @@ namespace HighlandsBanHang.Data
         public const string BienChuoiKetNoi = "HIGHLANDS_DB_CONNECTION";
         public const string BienMatKhau = "HIGHLANDS_DB_PASSWORD";
 
-        public string MayChu = @"MaiAnh\SQLEXPRESS";
+        public string MayChu = @"localhost\SQLEXPRESS";
         public string CoSoDuLieu = "HighlandsDB";
         public bool DungWindows = true;
         public string TaiKhoan = "";

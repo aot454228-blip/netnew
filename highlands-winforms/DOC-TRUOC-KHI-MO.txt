@@ -1,5 +1,0 @@
-1. Chuot phai file .zip -> Properties -> tich "Unblock" -> OK (neu co), roi moi giai nen.
-2. Mo HighlandsWinForms.sln bang Visual Studio.
-3. Build -> Rebuild Solution, roi nhan F5.
-Neu Visual Studio bao "untrusted file": dong VS, mo PowerShell va chay:
-   Get-ChildItem -Path "duong-dan-thu-muc-vua-giai-nen" -Recurse | Unblock-File
